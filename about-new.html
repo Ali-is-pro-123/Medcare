@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MedCare - Your Trusted Healthcare Partner</title>
+    <meta name="description" content="Learn about MedCare's mission to provide authentic medicines and health information in Pakistan. DRAP approved and committed to your health.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <h1 class="text-2xl font-bold text-green-600">🩺 MedCare</h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <a href="index.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+          <a href="medicine.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Medicines</a>
+          <!-- <a href="category.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Categories</a> -->
+          <a href="health-tips.html" class="text-gray-900 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Health Tips</a>
+          <a href="about-new.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+        </div>
+      </div>
+
+      <!-- Search + Cart + Mobile Toggle -->
+      <div class="flex items-center space-x-4">
+        <!-- <button onclick="openSearch()" class="text-gray-700 hover:text-green-600">
+          <i class="fas fa-search text-lg"></i>
+        </button> -->
+        <button onclick="openCart()" class="text-gray-700 hover:text-green-600 relative">
+          <i class="fas fa-shopping-cart text-lg"></i>
+          <span id="cart-count"
+            class="absolute -top-2 -right-2 bg-green-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menu-btn" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="index.html" class="block text-gray-700 hover:text-green-600 py-2">Home</a>
+    <a href="medicine.html" class="block text-gray-700 hover:text-green-600 py-2">Medicines</a>
+    <!-- <a href="category.html" class="block text-gray-700 hover:text-green-600 py-2">Categories</a> -->
+    <a href="health-tips.html" class="block text-gray-900 hover:text-green-600 py-2">Health Tips</a>
+    <a href="about-new.html" class="block text-gray-700 hover:text-green-600 py-2">About</a>
+    <a href="contact.html" class="block text-gray-700 hover:text-green-600 py-2">Contact</a>
+  </div>
+</nav>
+
+<!-- Script -->
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">About MedCare</h1>
+            <p class="text-xl md:text-2xl text-green-100">
+                Your trusted partner in healthcare and medicine information
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Mission</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        MedCare is committed to revolutionizing healthcare accessibility in Pakistan by providing
+                        authentic medicines, accurate health information, and a seamless e-pharmacy experience.
+                        We believe that quality healthcare should be accessible to everyone, regardless of their location.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our platform combines modern technology with traditional pharmaceutical expertise to ensure
+                        that you receive genuine medicines with complete information about their usage, side effects,
+                        and proper administration.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600">500+</div>
+                            <div class="text-gray-600">Medicines Available</div>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600">50K+</div>
+                            <div class="text-gray-600">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 rounded-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Why Choose MedCare?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">DRAP Approved Medicines</div>
+                                <div class="text-sm text-gray-600">All medicines are sourced from licensed manufacturers and comply with DRAP regulations</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">Expert Pharmacist Support</div>
+                                <div class="text-sm text-gray-600">Get professional advice from qualified pharmacists</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">Fast & Secure Delivery</div>
+                                <div class="text-sm text-gray-600">Quick delivery across Pakistan with secure packaging</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">24/7 Customer Support</div>
+                                <div class="text-sm text-gray-600">Round-the-clock support for all your healthcare needs</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Cards Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <p class="text-lg text-gray-600">Comprehensive healthcare solutions for all your needs</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">💊</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Authentic Medicines</h3>
+                    <p class="text-gray-600 mb-4">DRAP-approved genuine medicines from licensed manufacturers with complete quality assurance.</p>
+                    <a href="medicine.html" class="text-green-600 hover:text-green-700 font-medium">Browse Medicines →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">👨‍⚕️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Expert Consultation</h3>
+                    <p class="text-gray-600 mb-4">Professional pharmacist consultation and guidance for safe medication usage and health advice.</p>
+                    <a href="health-tips.html" class="text-green-600 hover:text-green-700 font-medium">Get Advice →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Fast Delivery</h3>
+                    <p class="text-gray-600 mb-4">Quick and secure delivery across Pakistan with real-time tracking and secure packaging.</p>
+                    <a href="contact.html" class="text-green-600 hover:text-green-700 font-medium">Track Order →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
+                    <p class="text-gray-600 mb-4">Round-the-clock customer support for all your queries and emergency assistance.</p>
+                    <a href="contact.html" class="text-green-600 hover:text-green-700 font-medium">Contact Us →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Safety First</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive safety information, drug interaction checks, and usage guidelines.</p>
+                    <a href="health-tips.html" class="text-green-600 hover:text-green-700 font-medium">Safety Tips →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Health Tracking</h3>
+                    <p class="text-gray-600 mb-4">Monitor your health journey with personalized recommendations and medication reminders.</p>
+                    <a href="health-tips.html" class="text-green-600 hover:text-green-700 font-medium">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRAP Compliance Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">DRAP Compliance & Quality Assurance</h2>
+                <p class="text-lg text-gray-600">Your safety is our top priority</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Licensed Pharmacy</h3>
+                    <p class="text-gray-600">
+                        MedCare operates under full DRAP (Drug Regulatory Authority of Pakistan) license
+                        and follows all pharmaceutical regulations and standards.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🔬</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Quality Control</h3>
+                    <p class="text-gray-600">
+                        All medicines undergo rigorous quality checks and are sourced directly from
+                        authorized distributors and manufacturers.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Authentic Products</h3>
+                    <p class="text-gray-600">
+                        We guarantee 100% authentic medicines with proper batch numbers,
+                        expiry dates, and manufacturer information.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Team</h2>
+                <p class="text-lg text-gray-600">Healthcare professionals dedicated to your well-being</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="text-4xl">👨‍⚕️</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Dr. Ahmed Khan</h3>
+                    <p class="text-green-600 font-medium mb-2">Chief Pharmacist</p>
+                    <p class="text-gray-600 text-sm">
+                        15+ years of experience in pharmaceutical care and patient counseling.
+                        Expert in medication management and drug interactions.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="text-4xl">👩‍⚕️</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Dr. Fatima Ali</h3>
+                    <p class="text-green-600 font-medium mb-2">Clinical Pharmacist</p>
+                    <p class="text-gray-600 text-sm">
+                        Specialized in geriatric care and chronic disease management.
+                        Provides personalized medication therapy management.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                    <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="text-4xl">👨‍💼</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Mr. Usman Sheikh</h3>
+                    <p class="text-green-600 font-medium mb-2">Operations Manager</p>
+                    <p class="text-gray-600 text-sm">
+                        Ensures smooth operations and quality control across all processes.
+                        Manages supply chain and regulatory compliance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Values</h2>
+                <p class="text-lg text-gray-600">Principles that guide everything we do</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl mb-3">🤝</div>
+                    <h3 class="font-bold text-gray-900 mb-2">Trust</h3>
+                    <p class="text-gray-600 text-sm">Building lasting relationships through transparency and reliability</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl mb-3">⭐</div>
+                    <h3 class="font-bold text-gray-900 mb-2">Quality</h3>
+                    <p class="text-gray-600 text-sm">Maintaining the highest standards in every aspect of our service</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl mb-3">❤️</div>
+                    <h3 class="font-bold text-gray-900 mb-2">Care</h3>
+                    <p class="text-gray-600 text-sm">Genuine concern for our customers' health and well-being</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl mb-3">🚀</div>
+                    <h3 class="font-bold text-gray-900 mb-2">Innovation</h3>
+                    <p class="text-gray-600 text-sm">Embracing technology to improve healthcare accessibility</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-16 bg-green-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Experience Better Healthcare?</h2>
+            <p class="text-xl mb-8 text-green-100">
+                Join thousands of satisfied customers who trust MedCare for their healthcare needs
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="medicine.html" class="bg-white text-green-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-medium">
+                    Browse Medicines
+                </a>
+                <a href="contact.html" class="border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-3 rounded-lg font-medium">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🩺 MedCare</h3>
+                    <p class="text-gray-300 mb-4">Your trusted partner in healthcare and medicine information in Pakistan.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="medicine.html" class="text-gray-300 hover:text-white">Medicines</a></li>
+                         <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                         <li><a href="about-new.html" class="text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="tel:+923001234567" class="text-gray-300 hover:text-white">Phone Support</a></li>
+                        <li><a href="mailto:info@medcare.pk" class="text-gray-300 hover:text-white">Email Support</a></li>
+                        <li><a href="https://wa.me/923001234567" class="text-gray-300 hover:text-white">WhatsApp</a></li>
+                        <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Karachi, Pakistan</li>
+                        <li>info@medcare.pk</li>
+                        <li>+92 300 1234567</li>
+                        <li>Mon-Sat: 9AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 MedCare. All rights reserved. | Licensed under DRAP regulations</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal-overlay">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Search Medicines</h3>
+                        <button onclick="closeSearch()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <input
+                        type="text"
+                        id="modal-search"
+                        placeholder="Search for medicines..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        onkeyup="searchMedicines()"
+                    >
+                    <div id="search-results" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal-overlay">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content max-h-96 overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Shopping Cart</h3>
+                        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items">
+                        <!-- Cart items will be displayed here -->
+                        <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                    </div>
+                    <div id="cart-total" class="border-t pt-4 mt-4 hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">Total:</span>
+                            <span id="total-amount" class="font-bold text-lg text-green-600">Rs. 0</span>
+                        </div>
+                        <button class="w-full btn-primary mt-4">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+
+     <!-- WhatsApp Chat Widget-->
+
+    <div class="WhatsApp" style="position: fixed;bottom: 30px;right: 30px;">
+        <a href="https://wa.me/03352930804">
+            <img style="border-radius: 50%;width: 80px;background-color: rgb(97, 97, 216); padding: 3px;" src="images/whatsapp.jfif" alt="">
+        </a>
+    </div>
+    <!-- WhatsApp Chat Widget-->
+</body>
+</html>

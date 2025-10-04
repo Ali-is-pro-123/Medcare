@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare - Pakistan's Trusted Medicine Information & E-Pharmacy</title>
+    <meta name="description" content="Your trusted source for authentic medicines in Pakistan. Get information about Panadol, Brufen, Nexum, and other essential medicines with safe online ordering.">
+    <meta name="keywords" content="medicines Pakistan, Panadol, Brufen, Nexum, pharmacy online, medicine information, DRAP approved">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="medcare-styles.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .bingo-board {
+            display: flex;
+            justify-content: center;
+        }
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+        }
+        .bingo-cell {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            color: white !important;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .bingo-cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .bingo-cell.selected {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <h1 class="text-2xl font-bold text-green-600">🩺 MedCare</h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <a href="index.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+          <a href="medicine.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Medicines</a>
+          <!-- <a href="category.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Categories</a> -->
+          <a href="health-tips.html" class="text-gray-900 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Health Tips</a>
+          <a href="about-new.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+        </div>
+      </div>
+
+      <!-- Search + Cart + Mobile Toggle -->
+      <div class="flex items-center space-x-4">
+        <!-- <button onclick="openSearch()" class="text-gray-700 hover:text-green-600">
+          <i class="fas fa-search text-lg"></i>
+        </button> -->
+        <button onclick="openCart()" class="text-gray-700 hover:text-green-600 relative">
+          <i class="fas fa-shopping-cart text-lg"></i>
+          <span id="cart-count"
+            class="absolute -top-2 -right-2 bg-green-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menu-btn" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="index.html" class="block text-gray-700 hover:text-green-600 py-2">Home</a>
+    <a href="medicine.html" class="block text-gray-700 hover:text-green-600 py-2">Medicines</a>
+    <!-- <a href="category.html" class="block text-gray-700 hover:text-green-600 py-2">Categories</a> -->
+    <a href="health-tips.html" class="block text-gray-900 hover:text-green-600 py-2">Health Tips</a>
+    <a href="about-new.html" class="block text-gray-700 hover:text-green-600 py-2">About</a>
+    <a href="contact.html" class="block text-gray-700 hover:text-green-600 py-2">Contact</a>
+  </div>
+</nav>
+
+<!-- Script -->
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Your Health, Our Priority
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-green-100">
+                    Trusted medicines and health information for Pakistan
+                </p>
+
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="main-search"
+                            placeholder="Search for medicines (Panadol, Brufen, Nexum...)"
+                            class="w-full px-6 py-4 text-lg rounded-full text-gray-900 search-input focus:outline-none focus:ring-4 focus:ring-green-200"
+                            onkeyup="searchMedicines()"
+                        >
+                        <div id="search-results" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- Featured Carousel -->
+    <section class="py-16 bg-gradient-to-br from-green-50 via-white to-green-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" >
+                <h2 class="text-3xl font-bold text-gray-900 mb-4" >Featured Medicines</h2>
+                <p class="text-lg text-gray-600">Discover our most popular and trusted medications</p>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="relative overflow-hidden rounded-2xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20" style="background-color: #264609;">
+                <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+                    <!-- Carousel slides will be loaded here via JavaScript -->
+                    <div class="carousel-slide active" data-index="0">
+                        <div class="carousel-card">
+                            <div class="card-content" >
+                                <div class="medicine-image-container">
+                                    <img src="images/panadol.jpeg" alt="Panadol" class="medicine-image" loading="lazy">
+                                    <div class="medicine-image-overlay">
+                                        <div class="medicine-brand">GSK Pakistan</div>
+                                        <div class="medicine-form">500mg Tablets</div>
+                                    </div>
+                                </div>
+                                <div class="medicine-info">
+                                    <h3 class="medicine-name">Panadol</h3>
+                                    <p class="medicine-generic">Paracetamol</p>
+                                    <div class="medicine-price">Rs. 85</div>
+                                    <div class="medicine-features">
+                                        <div class="feature-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>DRAP Approved</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Quality Assured</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-truck"></i>
+                                            <span>Fast Delivery</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-headset"></i>
+                                            <span>24/7 Support</span>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-actions">
+                                        <button class="btn-carousel" onclick="showMedicineDetail('1')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <button class="btn-carousel btn-primary-carousel" onclick="addToCartWithSafety('1')">
+                                            <i class="fas fa-cart-plus"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" data-index="1">
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="medicine-image-container">
+                                    <img src="images/brufen.jpeg" alt="Brufen" class="medicine-image" loading="lazy">
+                                    <div class="medicine-image-overlay">
+                                        <div class="medicine-brand">Abbott Laboratories</div>
+                                        <div class="medicine-form">400mg Tablets</div>
+                                    </div>
+                                </div>
+                                <div class="medicine-info">
+                                    <h3 class="medicine-name">Brufen</h3>
+                                    <p class="medicine-generic">Ibuprofen</p>
+                                    <div class="medicine-price">Rs. 120</div>
+                                    <div class="medicine-features">
+                                        <div class="feature-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>DRAP Approved</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Quality Assured</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-truck"></i>
+                                            <span>Fast Delivery</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-headset"></i>
+                                            <span>24/7 Support</span>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-actions">
+                                        <button class="btn-carousel" onclick="showMedicineDetail('2')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <button class="btn-carousel btn-primary-carousel" onclick="addToCartWithSafety('2')">
+                                            <i class="fas fa-cart-plus"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" data-index="2">
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="medicine-image-container">
+                                    <img src="images/nexum.jpeg" alt="Nexum" class="medicine-image" loading="lazy">
+                                    <div class="medicine-image-overlay">
+                                        <div class="medicine-brand">AstraZeneca</div>
+                                        <div class="medicine-form">40mg Capsules</div>
+                                    </div>
+                                </div>
+                                <div class="medicine-info">
+                                    <h3 class="medicine-name">Nexum</h3>
+                                    <p class="medicine-generic">Esomeprazole</p>
+                                    <div class="medicine-price">Rs. 180</div>
+                                    <div class="medicine-features">
+                                        <div class="feature-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>DRAP Approved</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Quality Assured</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-truck"></i>
+                                            <span>Fast Delivery</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-headset"></i>
+                                            <span>24/7 Support</span>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-actions">
+                                        <button class="btn-carousel" onclick="showMedicineDetail('6')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <button class="btn-carousel btn-primary-carousel" onclick="addToCartWithSafety('6')">
+                                            <i class="fas fa-cart-plus"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" data-index="3">
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="medicine-image-container">
+                                    <img src="images/ventolin.jpeg" alt="Ventolin Inhaler" class="medicine-image" loading="lazy">
+                                    <div class="medicine-image-overlay">
+                                        <div class="medicine-brand">GSK Pakistan</div>
+                                        <div class="medicine-form">100mcg Inhaler</div>
+                                    </div>
+                                </div>
+                                <div class="medicine-info">
+                                    <h3 class="medicine-name">Ventolin Inhaler</h3>
+                                    <p class="medicine-generic">Salbutamol</p>
+                                    <div class="medicine-price">Rs. 180</div>
+                                    <div class="medicine-features">
+                                        <div class="feature-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>DRAP Approved</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Quality Assured</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-truck"></i>
+                                            <span>Fast Delivery</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-headset"></i>
+                                            <span>24/7 Support</span>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-actions">
+                                        <button class="btn-carousel" onclick="showMedicineDetail('28')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <button class="btn-carousel btn-primary-carousel" onclick="addToCartWithSafety('28')">
+                                            <i class="fas fa-cart-plus"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide" data-index="4">
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="medicine-image-container">
+                                    <img src="images/augmentin.jpeg" alt="Augmentin" class="medicine-image" loading="lazy">
+                                    <div class="medicine-image-overlay">
+                                        <div class="medicine-brand">GSK Pakistan</div>
+                                        <div class="medicine-form">625mg Tablets</div>
+                                    </div>
+                                </div>
+                                <div class="medicine-info">
+                                    <h3 class="medicine-name">Augmentin</h3>
+                                    <p class="medicine-generic">Amoxicillin + Clavulanic Acid</p>
+                                    <div class="medicine-price">Rs. 220</div>
+                                    <div class="medicine-features">
+                                        <div class="feature-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>DRAP Approved</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Quality Assured</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-truck"></i>
+                                            <span>Fast Delivery</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="fas fa-headset"></i>
+                                            <span>24/7 Support</span>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-actions">
+                                        <button class="btn-carousel" onclick="showMedicineDetail('26')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <button class="btn-carousel btn-primary-carousel" onclick="addToCartWithSafety('26')">
+                                            <i class="fas fa-cart-plus"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
+                    <div id="carousel-dots" class="flex space-x-3">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button id="prev-btn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+                <button id="next-btn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- Pause/Play Button -->
+                <button id="pause-btn" class="absolute top-6 right-6 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-2 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-pause text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Carousel Indicators -->
+            
+        </div>
+    </section>
+
+
+        <!-- Categories Grid -->
+        <section id="categories" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Medicine Categories</h2>
+                    <p class="text-lg text-gray-600">Find medicines by category for easy browsing</p>
+                </div>
+    
+                <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Categories will be loaded here via JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+
+
+
+    <!-- Featured Medicines Grid -->
+    <section id="medicines" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Medicines</h2>
+                <p class="text-lg text-gray-600">Pakistan's most trusted and commonly used medications</p>
+            </div>
+
+            <div id="featured-medicines" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Medicines will be loaded here via JavaScript -->
+            </div>
+
+           
+        </div>
+    </section>
+
+
+
+    <!-- Health Tips Section -->
+    <section id="health-tips" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Health & Safety Tips</h2>
+                <p class="text-lg text-gray-600">Important information for safe medicine use</p>
+            </div>
+
+            <div id="health-tips-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Health tips will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Banners -->
+    <section class="py-16 bg-gradient-to-r from-red-50 to-orange-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+                    <div class="text-4xl mb-4">🚫</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Stop Antibiotic Resistance</h3>
+                    <p class="text-gray-600 mb-4">Use antibiotics only when prescribed by a qualified healthcare professional.</p>
+                    <a href="#" class="text-green-600 hover:text-green-700 font-medium">Learn More →</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+                    <div class="text-4xl mb-4">⚠️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Beware of Counterfeit Medicines</h3>
+                    <p class="text-gray-600 mb-4">Always buy from DRAP-approved pharmacies and check packaging carefully.</p>
+                    <a href="#" class="text-green-600 hover:text-green-700 font-medium">Safety Tips →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">About MedCare</h2>
+                <p class="text-lg text-gray-600">Your trusted partner in healthcare</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Committed to Your Health</h3>
+                    <p class="text-gray-600 mb-6">
+                        MedCare is Pakistan's premier medicine information and e-pharmacy platform, dedicated to providing
+                        authentic medicines and accurate health information. We comply with all DRAP regulations and
+                        prioritize your safety and well-being.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">500+</div>
+                            <div class="text-gray-600">Medicines</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">50K+</div>
+                            <div class="text-gray-600">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Why Choose MedCare?</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">DRAP Approved Medicines</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Fast & Secure Delivery</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Expert Health Information</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">24/7 Customer Support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Contact Us</h2>
+                <p class="text-lg text-gray-600">Get in touch for any queries or support</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Get In Touch</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <input type="text" id="name" placeholder="Your Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        </div>
+                        <div>
+                            <input type="email" id="email" placeholder="Your Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        </div>
+                        <div>
+                            <textarea id="message" rows="4" placeholder="Your Message" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                        </div>
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-green-600 mr-3"></i>
+                            <span class="text-gray-600">+92 300 1234567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-green-600 mr-3"></i>
+                            <span class="text-gray-600">info@medcare.pk</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Karachi, Pakistan</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp text-green-600 mr-3"></i>
+                            <span class="text-gray-600">WhatsApp: +92 300 1234567</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-900 mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+     <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🩺 MedCare</h3>
+                    <p class="text-gray-300 mb-4">Your trusted partner in healthcare and medicine information in Pakistan.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="medicine.html" class="text-gray-300 hover:text-white">Medicines</a></li>
+                         <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                         <li><a href="about-new.html" class="text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="tel:+923001234567" class="text-gray-300 hover:text-white">Phone Support</a></li>
+                        <li><a href="mailto:info@medcare.pk" class="text-gray-300 hover:text-white">Email Support</a></li>
+                        <li><a href="https://wa.me/923001234567" class="text-gray-300 hover:text-white">WhatsApp</a></li>
+                        <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Karachi, Pakistan</li>
+                        <li>info@medcare.pk</li>
+                        <li>+92 300 1234567</li>
+                        <li>Mon-Sat: 9AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 MedCare. All rights reserved. | Licensed under DRAP regulations</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg w-full max-w-2xl">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Search Medicines</h3>
+                        <button onclick="closeSearch()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <input
+                        type="text"
+                        id="modal-search"
+                        placeholder="Search for medicines..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        onkeyup="searchMedicines()"
+                    >
+                    <div id="search-results" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg w-full max-w-2xl max-h-96 overflow-y-auto" style="color: black;">
+      <!-- Cart Modal -->           
+            <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold" style="color: black;">Shopping Cart</h3>
+                        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items">
+                        <!-- Cart items will be displayed here -->
+                        <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                    </div>
+                    <div id="cart-total" class="border-t pt-4 mt-4 hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">Total:</span>
+                            <span id="total-amount" class="font-bold text-lg text-green-600">Rs. 0</span>
+                        </div>
+                        <button onclick="proceedToCheckout()"
+                         class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium mt-4">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 text-center">
+                <div class="text-4xl mb-4">✅</div>
+                <h3 class="text-xl font-bold mb-2 text-gray" style="color: black;">Added to Cart!</h3>
+                <p class="text-gray-600 mb-6">Medicine has been successfully added to your cart.</p>
+                <div class="flex space-x-4 justify-center">
+                    <button onclick="closeSuccessModal()" class="bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-lg">
+                        Continue Shopping
+                    </button>
+                    <button onclick="openCart()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg">
+                        View Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Safety Modal -->
+<div id="safety-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg w-full max-w-md max-h-[80vh] overflow-y-auto p-6 mx-4">
+        <div class="modal-content">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </div>
+</div>
+
+
+    <!-- Order Success Modal -->
+    <div id="order-success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 text-center max-w-sm mx-auto">
+                <div class="text-4xl mb-4">✅</div>
+                <h3 class="text-xl font-bold mb-2" style="color: black;">Order Added Successfully!</h3>
+                <p class="text-gray-600 mb-6">Your order has been placed successfully.</p>
+                <button onclick="closeOrderSuccessModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div id="contact-success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 text-center max-w-sm mx-auto">
+                <div class="text-4xl mb-4">📩</div>
+                <h3 class="text-xl font-bold mb-2">Message Sent!</h3>
+                <p class="text-gray-600 mb-6">Thank you for your message! We will get back to you soon.</p>
+                <button onclick="closeContactSuccessModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- WhatsApp Chat Widget-->
+
+    <div class="WhatsApp" style="position: fixed;bottom: 30px;right: 30px;">
+        <a href="https://wa.me/03352930804">
+            <img style="border-radius: 50%;width: 80px;background-color: rgb(97, 97, 216); padding: 3px;" src="images/whatsapp.jfif" alt="">
+        </a>
+    </div>
+    <!-- WhatsApp Chat Widget-->
+
+    <script src="script.js"></script>
+</body>
+</html>

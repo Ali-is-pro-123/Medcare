@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Details | MedCare - Complete Product Information</title>
+    <meta name="description" content="Detailed information about medicines including usage, side effects, dosage, and safety warnings.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <h1 class="text-2xl font-bold text-green-600">🩺 MedCare</h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <a href="index.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+          <a href="medicine.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Medicines</a>
+          <!-- <a href="category.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Categories</a> -->
+          <a href="health-tips.html" class="text-gray-900 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Health Tips</a>
+          <a href="about-new.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+        </div>
+      </div>
+
+      <!-- Search + Cart + Mobile Toggle -->
+      <div class="flex items-center space-x-4">
+        <!-- <button onclick="openSearch()" class="text-gray-700 hover:text-green-600">
+          <i class="fas fa-search text-lg"></i>
+        </button> -->
+        <button onclick="openCart()" class="text-gray-700 hover:text-green-600 relative">
+          <i class="fas fa-shopping-cart text-lg"></i>
+          <span id="cart-count"
+            class="absolute -top-2 -right-2 bg-green-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menu-btn" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="index.html" class="block text-gray-700 hover:text-green-600 py-2">Home</a>
+    <a href="medicine.html" class="block text-gray-700 hover:text-green-600 py-2">Medicines</a>
+    <!-- <a href="category.html" class="block text-gray-700 hover:text-green-600 py-2">Categories</a> -->
+    <a href="health-tips.html" class="block text-gray-900 hover:text-green-600 py-2">Health Tips</a>
+    <a href="about-new.html" class="block text-gray-700 hover:text-green-600 py-2">About</a>
+    <a href="contact.html" class="block text-gray-700 hover:text-green-600 py-2">Contact</a>
+  </div>
+</nav>
+
+<!-- Script -->
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+
+    <!-- Product Detail Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="product-detail" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Product Image -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div id="product-image" class="text-center">
+                        <div class="card-image w-full rounded-lg mb-6">
+                            <div class="text-8xl">💊</div>
+                        </div>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300">
+                                <div class="text-2xl">💊</div>
+                            </div>
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300">
+                                <div class="text-2xl">💊</div>
+                            </div>
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300">
+                                <div class="text-2xl">💊</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="space-y-6">
+                    <div>
+                        <h1 id="product-name" class="text-3xl font-bold text-gray-900 mb-2">Medicine Name</h1>
+                        <p id="product-generic" class="text-lg text-gray-600 mb-4">Generic Name</p>
+                        <div class="flex items-center space-x-4">
+                            <span id="product-price" class="text-3xl font-bold text-green-600">Rs. 0</span>
+                            <span id="product-stock" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">In Stock</span>
+                        </div>
+                    </div>
+
+                    <!-- Prescription Badge -->
+                    <div id="prescription-badge" class="hidden">
+                        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-lg font-medium">
+                            📋 Prescription Required
+                        </span>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center border border-gray-300 rounded-lg">
+                            <button onclick="updateQuantity(-1)" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span id="quantity" class="px-4 py-2 font-medium">1</span>
+                            <button onclick="updateQuantity(1)" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button onclick="addToCart()" class="btn-primary flex-1 py-3 px-6 text-lg font-medium">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Quick Info Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">🏭</div>
+                            <div class="font-medium text-blue-900">Manufacturer</div>
+                            <div id="manufacturer" class="text-sm text-blue-700">Loading...</div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">⚕️</div>
+                            <div class="font-medium text-green-900">Category</div>
+                            <div id="category" class="text-sm text-green-700">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Information Tabs -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button onclick="showTab('description')" class="tab-button active py-4 px-1 border-b-2 border-green-600 text-green-600 font-medium">
+                            Description
+                        </button>
+                        <button onclick="showTab('usage')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium">
+                            Usage & Dosage
+                        </button>
+                        <button onclick="showTab('side-effects')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium">
+                            Side Effects
+                        </button>
+                        <button onclick="showTab('warnings')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium">
+                            Warnings
+                        </button>
+                        <button onclick="showTab('interactions')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium">
+                            Interactions
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="p-6">
+                    <!-- Description Tab -->
+                    <div id="description-tab" class="tab-content">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
+                        <p id="description-text" class="text-gray-700 leading-relaxed">Loading product description...</p>
+                    </div>
+
+                    <!-- Usage Tab -->
+                    <div id="usage-tab" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Usage & Dosage</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-2">Recommended Dosage:</h4>
+                                <p id="dosage-text" class="text-gray-700">Loading dosage information...</p>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-2">How to Use:</h4>
+                                <p id="usage-text" class="text-gray-700">Loading usage instructions...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Effects Tab -->
+                    <div id="side-effects-tab" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Side Effects</h3>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <h4 class="font-medium text-yellow-900 mb-2">⚠️ Important:</h4>
+                            <p id="side-effects-text" class="text-yellow-800">Loading side effects information...</p>
+                        </div>
+                        <p class="text-gray-600 mt-4 text-sm">
+                            * Side effects may vary from person to person. Consult your doctor if you experience any unusual symptoms.
+                        </p>
+                    </div>
+
+                    <!-- Warnings Tab -->
+                    <div id="warnings-tab" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Safety Warnings</h3>
+                        <div class="space-y-4">
+                            <div id="warnings-list" class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                <p class="text-red-800">Loading safety warnings...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactions Tab -->
+                    <div id="interactions-tab" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Drug Interactions</h3>
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                            <h4 class="font-medium text-orange-900 mb-2">⚠️ Drug Interaction Information:</h4>
+                            <p id="interactions-text" class="text-orange-800">Loading interaction information...</p>
+                        </div>
+                        <p class="text-gray-600 mt-4 text-sm">
+                            * Always inform your doctor about all medications you're taking to avoid harmful interactions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Related Products</h2>
+            <div id="related-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Information -->
+    <section class="py-16 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">🩺 Medicine Safety Information</h2>
+                <p class="text-lg text-blue-700">Your safety is our top priority</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl mb-4">👨‍⚕️</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Consult a Doctor</h3>
+                    <p class="text-gray-600 text-sm">Always consult healthcare professionals before starting any medication.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Follow Prescriptions</h3>
+                    <p class="text-gray-600 text-sm">Take medicines exactly as prescribed. Never share prescription drugs.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl mb-4">⚠️</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Watch for Reactions</h3>
+                    <p class="text-gray-600 text-sm">Monitor for side effects and seek immediate help if needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+     <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🩺 MedCare</h3>
+                    <p class="text-gray-300 mb-4">Your trusted partner in healthcare and medicine information in Pakistan.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="medicine.html" class="text-gray-300 hover:text-white">Medicines</a></li>
+                         <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                         <li><a href="about-new.html" class="text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="tel:+923001234567" class="text-gray-300 hover:text-white">Phone Support</a></li>
+                        <li><a href="mailto:info@medcare.pk" class="text-gray-300 hover:text-white">Email Support</a></li>
+                        <li><a href="https://wa.me/923001234567" class="text-gray-300 hover:text-white">WhatsApp</a></li>
+                        <li><a href="health-tips.html" class="text-gray-300 hover:text-white">Health Tips</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Karachi, Pakistan</li>
+                        <li>info@medcare.pk</li>
+                        <li>+92 300 1234567</li>
+                        <li>Mon-Sat: 9AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 MedCare. All rights reserved. | Licensed under DRAP regulations</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal-overlay">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Search Medicines</h3>
+                        <button onclick="closeSearch()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <input
+                        type="text"
+                        id="modal-search"
+                        placeholder="Search for medicines..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        onkeyup="searchMedicines()"
+                    >
+                    <div id="search-results" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal-overlay">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content max-h-96 overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Shopping Cart</h3>
+                        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items">
+                        <!-- Cart items will be displayed here -->
+                        <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                    </div>
+                    <div id="cart-total" class="border-t pt-4 mt-4 hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">Total:</span>
+                            <span id="total-amount" class="font-bold text-lg text-green-600">Rs. 0</span>
+                        </div>
+                        <button class="w-full btn-primary mt-4">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Product data
+        let currentProduct = null;
+        let medicines = [];
+        let currentQuantity = 1;
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+
+        // Load product details
+        async function loadProductDetail() {
+            try {
+                const response = await fetch('expanded-medicines-data.json');
+                const data = await response.json();
+                medicines = data.medicines;
+
+                currentProduct = medicines.find(m => m.id === productId);
+                if (currentProduct) {
+                    displayProductDetail();
+                    loadRelatedProducts();
+                } else {
+                    document.getElementById('product-detail').innerHTML = '<p class="text-center text-red-600">Product not found</p>';
+                }
+            } catch (error) {
+                console.error('Error loading product data:', error);
+            }
+        }
+
+        function displayProductDetail() {
+            // Update product information
+            document.getElementById('product-name').textContent = currentProduct.name;
+            document.getElementById('product-generic').textContent = currentProduct.genericName;
+            document.getElementById('product-price').textContent = `Rs. ${currentProduct.price}`;
+            document.getElementById('manufacturer').textContent = currentProduct.manufacturer;
+            document.getElementById('category').textContent = getCategoryName(currentProduct.category);
+
+            // Update stock status
+            const stockElement = document.getElementById('product-stock');
+            if (currentProduct.stock > 0) {
+                stockElement.textContent = `In Stock (${currentProduct.stock})`;
+                stockElement.className = 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm';
+            } else {
+                stockElement.textContent = 'Out of Stock';
+                stockElement.className = 'bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm';
+            }
+
+            // Show prescription badge if required
+            if (currentProduct.prescription) {
+                document.getElementById('prescription-badge').classList.remove('hidden');
+            }
+
+            // Update tab content
+            document.getElementById('description-text').textContent = currentProduct.description;
+            document.getElementById('dosage-text').textContent = currentProduct.dosage;
+            document.getElementById('usage-text').textContent = currentProduct.usage;
+            document.getElementById('side-effects-text').textContent = currentProduct.sideEffects;
+
+            // Update warnings and interactions
+            if (currentProduct.warnings) {
+                document.getElementById('warnings-list').innerHTML = `<p class="text-red-800">${currentProduct.warnings}</p>`;
+            }
+            if (currentProduct.interactions) {
+                document.getElementById('interactions-text').textContent = currentProduct.interactions;
+            }
+
+            // Update page title
+            document.title = `${currentProduct.name} | MedCare - Medicine Details`;
+        }
+
+        function getCategoryName(categoryId) {
+            const categoryNames = {
+                'pain-fever': 'Pain & Fever',
+                'cold-flu': 'Cold & Flu',
+                'gastric': 'Gastric/Acidity',
+                'antibiotics': 'Antibiotics',
+                'allergy': 'Allergy/Antihistamine',
+                'creams': 'Topical',
+                'vitamins': 'Vitamins & Supplements',
+                'respiratory': 'Respiratory',
+                'eye-care': 'Eye Care',
+                'cardiac': 'Cardiac Care',
+                'diabetes': 'Diabetes Care',
+                'endocrine': 'Endocrine',
+                'sleep-aids': 'Sleep Aids'
+            };
+            return categoryNames[categoryId] || categoryId;
+        }
+
+        function updateQuantity(change) {
+            currentQuantity = Math.max(1, currentQuantity + change);
+            document.getElementById('quantity').textContent = currentQuantity;
+        }
+
+        function addToCart() {
+            if (!currentProduct) return;
+
+            let cart = JSON.parse(localStorage.getItem('medcare-cart')) || [];
+
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+            if (existingItem) {
+                existingItem.quantity += currentQuantity;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    quantity: currentQuantity
+                });
+            }
+
+            localStorage.setItem('medcare-cart', JSON.stringify(cart));
+
+            // Update cart count
+            document.getElementById('cart-count').textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').classList.remove('hidden');
+
+            // Show success message
+            showNotification('Product added to cart successfully!');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function loadRelatedProducts() {
+            const relatedContainer = document.getElementById('related-products');
+            const relatedProducts = medicines
+                .filter(m => m.category === currentProduct.category && m.id !== currentProduct.id)
+                .slice(0, 4);
+
+            relatedContainer.innerHTML = relatedProducts.map(product => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="card-image">
+                        <div class="text-6xl">💊</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.genericName}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-green-600">Rs. ${product.price}</span>
+                            <button onclick="viewProduct(${product.id})" class="text-green-600 hover:text-green-700 text-sm font-medium">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewProduct(productId) {
+            window.location.href = `medicine-detail.html?id=${productId}`;
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active', 'border-green-600', 'text-green-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            event.target.classList.add('active', 'border-green-600', 'text-green-600');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductDetail();
+        });
+    </script>
+
+     <!-- WhatsApp Chat Widget-->
+
+    <div class="WhatsApp" style="position: fixed;bottom: 30px;right: 30px;">
+        <a href="https://wa.me/03352930804">
+            <img style="border-radius: 50%;width: 80px;background-color: rgb(97, 97, 216); padding: 3px;" src="images/whatsapp.jfif" alt="">
+        </a>
+    </div>
+    <!-- WhatsApp Chat Widget-->
+</body>
+</html>

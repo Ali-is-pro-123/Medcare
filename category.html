@@ -1,0 +1,682 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain & Fever Medicines | MedCare</title>
+    <meta name="description" content="Browse pain relief and fever medicines including Panadol, Brufen, and Disprin. Find the right medication for your needs.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <h1 class="text-2xl font-bold text-green-600">🩺 MedCare</h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <a href="index.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+          <a href="medicine.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Medicines</a>
+          <!-- <a href="category.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Categories</a> -->
+          <a href="health-tips.html" class="text-gray-900 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Health Tips</a>
+          <a href="about-new.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+        </div>
+      </div>
+
+      <!-- Search + Cart + Mobile Toggle -->
+      <div class="flex items-center space-x-4">
+        <!-- <button onclick="openSearch()" class="text-gray-700 hover:text-green-600">
+          <i class="fas fa-search text-lg"></i>
+        </button> -->
+        <button onclick="openCart()" class="text-gray-700 hover:text-green-600 relative">
+          <i class="fas fa-shopping-cart text-lg"></i>
+          <span id="cart-count"
+            class="absolute -top-2 -right-2 bg-green-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menu-btn" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="index.html" class="block text-gray-700 hover:text-green-600 py-2">Home</a>
+    <a href="medicine.html" class="block text-gray-700 hover:text-green-600 py-2">Medicines</a>
+    <!-- <a href="category.html" class="block text-gray-700 hover:text-green-600 py-2">Categories</a> -->
+    <a href="health-tips.html" class="block text-gray-900 hover:text-green-600 py-2">Health Tips</a>
+    <a href="about-new.html" class="block text-gray-700 hover:text-green-600 py-2">About</a>
+    <a href="contact.html" class="block text-gray-700 hover:text-green-600 py-2">Contact</a>
+  </div>
+</nav>
+
+<!-- Script -->
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+
+    <!-- Category Header -->
+    <div id="category-header" class="hero-gradient text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div id="category-icon" class="text-6xl mb-4">💊</div>
+            <h1 id="category-title" class="text-4xl font-bold mb-4">Pain & Fever Medicines</h1>
+            <p id="category-description" class="text-xl text-green-100">Find effective pain relief and fever reduction medications</p>
+        </div>
+    </div>
+
+    <!-- Filters and Sort -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Filter by:</span>
+                    <select id="price-filter" onchange="filterMedicines()" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="all">All Prices</option>
+                        <option value="0-50">Under Rs. 50</option>
+                        <option value="50-100">Rs. 50 - 100</option>
+                        <option value="100-200">Rs. 100 - 200</option>
+                        <option value="200+">Over Rs. 200</option>
+                    </select>
+
+                    <select id="availability-filter" onchange="filterMedicines()" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="all">All Items</option>
+                        <option value="available">In Stock</option>
+                        <option value="prescription">Prescription Required</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Sort by:</span>
+                    <select id="sort-by" onchange="sortMedicines()" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="price-low">Price (Low to High)</option>
+                        <option value="price-high">Price (High to Low)</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Content -->
+    <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-900">Medicines in this Category</h2>
+                <div id="results-count" class="text-gray-600">Showing all medicines</div>
+            </div>
+
+            <div id="category-medicines" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Medicines will be loaded here -->
+            </div>
+
+            <div id="category-pagination" class="flex justify-center mt-8"></div>
+
+            <div id="no-results" class="text-center py-12 hidden">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No medicines found</h3>
+                <p class="text-gray-600 mb-6">Try adjusting your filters or search for different terms</p>
+                <button onclick="clearFilters()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Clear Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🩺 MedCare</h3>
+                    <p class="text-gray-300 mb-4">Your trusted partner in healthcare and medicine information in Pakistan.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="index.html#medicines" class="text-gray-300 hover:text-white">Medicines</a></li>
+                        <li><a href="index.html#categories" class="text-gray-300 hover:text-white">Categories</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Pain & Fever</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Antibiotics</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Allergy Medicines</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Karachi, Pakistan</li>
+                        <li>info@medcare.pk</li>
+                        <li>+92 300 1234567</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 MedCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg w-full max-w-2xl">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Search Medicines</h3>
+                        <button onclick="closeSearch()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <input
+                        type="text"
+                        id="modal-search"
+                        placeholder="Search for medicines..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        onkeyup="searchMedicines()"
+                    >
+                    <div id="search-results" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Cart Modal -->
+<div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg w-full max-w-2xl max-h-96 overflow-y-auto shadow-lg mx-4" style="color: black;">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Shopping Cart</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cart-items">
+                <!-- Cart items will be displayed here -->
+                <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+            </div>
+            <div id="cart-total" class="border-t pt-4 mt-4 hidden">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-lg">Total:</span>
+                    <span id="total-amount" class="font-bold text-lg text-green-600">Rs. 0</span>
+                </div>
+                <button onclick="proceedToCheckout()" 
+                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium mt-4">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ <!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg p-8 text-center shadow-lg max-w-sm w-full mx-4">
+        <div class="text-4xl mb-4">✅</div>
+        <h3 class="text-xl font-bold mb-2">Added to Cart!</h3>
+        <p class="text-gray-600 mb-6">Medicine has been successfully added to your cart.</p>
+        <div class="flex space-x-4 justify-center">
+            <button onclick="closeSuccessModal()" class="bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-lg">
+                Continue Shopping
+            </button>
+            <button onclick="openCart()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg">
+                View Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Safety Modal -->
+<div id="safety-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg w-full max-w-md max-h-96 overflow-y-auto shadow-lg mx-4">
+        <div class="modal-content p-6">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </div>
+</div>
+
+ <!-- Order Success Modal -->
+    <div id="order-success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 text-center max-w-sm mx-auto">
+                <div class="text-4xl mb-4">✅</div>
+                <h3 class="text-xl font-bold mb-2">Order Added Successfully!</h3>
+                <p class="text-gray-600 mb-6">Your order has been placed successfully.</p>
+                <button onclick="closeOrderSuccessModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div id="contact-success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 text-center max-w-sm mx-auto">
+                <div class="text-4xl mb-4">📩</div>
+                <h3 class="text-xl font-bold mb-2">Message Sent!</h3>
+                <p class="text-gray-600 mb-6">Thank you for your message! We will get back to you soon.</p>
+                <button onclick="closeContactSuccessModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Medicines Modal -->
+    <div id="similar-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg w-full max-w-4xl max-h-96 overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Similar Medicines</h3>
+                        <button onclick="closeSimilar()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-yellow-700">
+                                    <strong>Important:</strong> These medicines serve similar purposes but may have different formulations or dosages. Please consult a doctor before use and do not self-medicate.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="similar-medicines" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Similar medicines will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    
+    <script>
+        // Category-specific variables
+        let allMedicines = [];
+        let categoryMedicines = [];
+        let filteredCategoryMedicines = [];
+        let currentPage = 1;
+        let itemsPerPage = 20;
+       
+    
+
+        // Get category from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryId = urlParams.get('id');
+
+        // Category data
+        const categories = {
+            'pain-fever': {
+                name: 'Pain & Fever Medicines',
+                icon: '💊',
+                description: 'Find effective pain relief and fever reduction medications'
+            },
+            'antibiotics': {
+                name: 'Antibiotics',
+                icon: '🦠',
+                description: 'Prescription antibiotics for bacterial infections'
+            },
+            'allergy': {
+                name: 'Allergy Medicines',
+                icon: '🌸',
+                description: 'Antihistamines and allergy relief medications'
+            },
+            'gastric': {
+                name: 'Gastric/Acidity',
+                icon: '⚕️',
+                description: 'Acid reflux and digestive health medications'
+            },
+            'cold-flu': {
+                name: 'Cold & Flu',
+                icon: '🤧',
+                description: 'Medications for cold and flu symptoms'
+            },
+            'vitamins': {
+                name: 'Vitamins & Supplements',
+                icon: '💚',
+                description: 'Essential vitamins and nutritional supplements'
+            },
+            'creams': {
+                name: 'Creams/Ointments',
+                icon: '🧴',
+                description: 'Topical creams and ointments'
+            }
+        };
+
+        // Load category page
+        function loadCategoryPage() {
+            if (!categoryId || !categories[categoryId]) {
+                document.getElementById('category-header').innerHTML = '<div class="text-center py-16"><h1 class="text-3xl font-bold text-white">Category not found</h1></div>';
+                return;
+            }
+
+            const category = categories[categoryId];
+            console.log(category)
+            // Update header
+            document.getElementById('category-icon').textContent = category.icon;
+            document.getElementById('category-title').textContent = category.name;
+            document.getElementById('category-description').textContent = category.description;
+
+            // Load medicines for this category
+            fetch('medicines-data.json')
+                .then(response => response.json())
+                .then(data => {
+                    allMedicines = data.medicines;
+                    categoryMedicines = data.medicines.filter(medicine =>
+                        medicine.category.toLowerCase().replace(/[^a-z0-9]/g, '-') === categoryId ||
+                        (categoryId === 'pain-fever' && ['Pain & Fever', 'Pain & Fever'].includes(medicine.category)) ||
+                        (categoryId === 'cold-flu' && medicine.category === 'Cold & Flu') ||
+                        (categoryId === 'gastric' && medicine.category === 'Gastric/Acidity')
+                    );
+                    filteredCategoryMedicines = [...categoryMedicines];
+                    displayCategoryMedicines();
+                })
+                .catch(error => {
+                    console.error('Error loading medicine data:', error);
+                });
+        }
+
+        function displayCategoryMedicines() {
+            const container = document.getElementById('category-medicines');
+            const noResults = document.getElementById('no-results');
+            const resultsCount = document.getElementById('results-count');
+
+            if (filteredCategoryMedicines.length === 0) {
+                container.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                document.getElementById('category-pagination').innerHTML = '';
+                return;
+            }
+
+            container.classList.remove('hidden');
+            noResults.classList.add('hidden');
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedMedicines = filteredCategoryMedicines.slice(startIndex, endIndex);
+
+            resultsCount.textContent = `Showing ${startIndex + 1}-${Math.min(endIndex, filteredCategoryMedicines.length)} of ${filteredCategoryMedicines.length} medicines`;
+
+            container.innerHTML = paginatedMedicines.map(medicine => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="card-image">
+                       <img style="height:200px" class="img-fluid" src="${medicine.image}" alt="${medicine.image}">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">${medicine.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${medicine.genericName}</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-green-600">Rs. ${medicine.price}</span>
+                            ${medicine.prescription ? '<span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Prescription</span>' : ''}
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="text-sm text-gray-600">
+                                <span class="font-medium">Stock:</span> ${medicine.stock} available
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span class="font-medium">Manufacturer:</span> ${medicine.manufacturer}
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="addToCartWithSafety(${medicine.id})" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg font-medium">
+                                Add to Cart
+                            </button>
+                            
+                            
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            renderPagination();
+        }
+
+        function filterMedicines() {
+            const priceFilter = document.getElementById('price-filter').value;
+            const availabilityFilter = document.getElementById('availability-filter').value;
+
+            filteredCategoryMedicines = categoryMedicines.filter(medicine => {
+                // Price filter
+                let priceMatch = true;
+                if (priceFilter !== 'all') {
+                    const price = medicine.price;
+                    switch(priceFilter) {
+                        case '0-50':
+                            priceMatch = price < 50;
+                            break;
+                        case '50-100':
+                            priceMatch = price >= 50 && price < 100;
+                            break;
+                        case '100-200':
+                            priceMatch = price >= 100 && price < 200;
+                            break;
+                        case '200+':
+                            priceMatch = price >= 200;
+                            break;
+                    }
+                }
+
+                // Availability filter
+                let availabilityMatch = true;
+                if (availabilityFilter !== 'all') {
+                    switch(availabilityFilter) {
+                        case 'available':
+                            availabilityMatch = medicine.stock > 0;
+                            break;
+                        case 'prescription':
+                            availabilityMatch = medicine.prescription;
+                            break;
+                    }
+                }
+
+                return priceMatch && availabilityMatch;
+            });
+
+            displayCategoryMedicines();
+        }
+
+        function sortMedicines() {
+            const sortBy = document.getElementById('sort-by').value;
+
+            filteredCategoryMedicines.sort((a, b) => {
+                switch(sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name);
+                    case 'price-low':
+                        return a.price - b.price;
+                    case 'price-high':
+                        return b.price - a.price;
+                    case 'category':
+                        return a.category.localeCompare(b.category);
+                    default:
+                        return 0;
+                }
+            });
+
+            displayCategoryMedicines();
+        }
+
+        function clearFilters() {
+            document.getElementById('price-filter').value = 'all';
+            document.getElementById('availability-filter').value = 'all';
+            document.getElementById('sort-by').value = 'name';
+            filteredCategoryMedicines = [...categoryMedicines];
+            displayCategoryMedicines();
+        }
+
+        function openSimilar(medicineId) {
+            const medicine = allMedicines.find(m => m.id === medicineId);
+            if (!medicine) return;
+
+            const similarMedicines = allMedicines.filter(m =>
+                m.id !== medicineId && (
+                    m.category === medicine.category ||
+                    m.genericName === medicine.genericName
+                )
+            ).slice(0, 6); // Limit to 6 similar medicines
+
+            const container = document.getElementById('similar-medicines');
+            container.innerHTML = similarMedicines.map(med => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-32 bg-gray-200 flex items-center justify-center">
+                        <div class="text-4xl">💊</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm mb-1">${med.name}</h4>
+                        <p class="text-gray-600 text-xs mb-2">${med.genericName}</p>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-green-600 text-sm">Rs. ${med.price}</span>
+                            ${med.prescription ? '<span class="bg-red-100 text-red-800 text-xs px-1 py-0.5 rounded">Rx</span>' : ''}
+                        </div>
+                        <a href="medicine-detail.html?id=${med.id}" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-1 rounded text-xs font-medium block text-center">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('similar-modal').classList.remove('hidden');
+        }
+
+        function closeSimilar() {
+            document.getElementById('similar-modal').classList.add('hidden');
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredCategoryMedicines.length / itemsPerPage);
+            const paginationContainer = document.getElementById('category-pagination');
+
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+
+            paginationContainer.innerHTML = '';
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.innerHTML = '&laquo; Previous';
+            prevBtn.className = `px-4 py-2 rounded ${currentPage === 1 ? 'bg-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-700'}`;
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayCategoryMedicines();
+                }
+            };
+            paginationContainer.appendChild(prevBtn);
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.innerHTML = i;
+                pageBtn.className = `px-3 py-2 rounded ${i === currentPage ? 'bg-green-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`;
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    displayCategoryMedicines();
+                };
+                paginationContainer.appendChild(pageBtn);
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.innerHTML = 'Next &raquo;';
+            nextBtn.className = `px-4 py-2 rounded ${currentPage === totalPages ? 'bg-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-700'}`;
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayCategoryMedicines();
+                }
+            };
+            paginationContainer.appendChild(nextBtn);
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            displayCategoryMedicines();
+        }
+
+        // Initialize category page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategoryPage();
+        });
+
+
+        function proceedToCheckout(){
+    showOrderSuccessModal();
+}
+
+function showOrderSuccessModal() {
+    const modal = document.getElementById('order-success-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+}
+
+function closeOrderSuccessModal() {
+    const modal = document.getElementById('order-success-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    location.assign('index.html');
+}
+
+
+    </script>
+
+     <!-- WhatsApp Chat Widget-->
+
+    <div class="WhatsApp" style="position: fixed;bottom: 30px;right: 30px;">
+        <a href="https://wa.me/03352930804">
+            <img style="border-radius: 50%;width: 80px;background-color: rgb(97, 97, 216); padding: 3px;" src="images/whatsapp.jfif" alt="">
+        </a>
+    </div>
+    <!-- WhatsApp Chat Widget-->
+</body>
+</html>

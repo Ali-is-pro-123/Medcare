@@ -1,0 +1,3 @@
+- [x] Add Order Success Modal HTML to medicine.html after Safety Warning Modal
+- [x] Add openOrderSuccessModal and closeOrderSuccessModal functions to the script
+- [x] Update proceedToCheckout function to show the modal instead of alert
